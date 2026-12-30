@@ -3,6 +3,55 @@
 /* === tokens: colours, one duration, one curve and the time between two runners === */
 :root {
 
+    --wit: hsl(0 0% 100%);
+  --een: hsl(165 34% 47%);
+  --twee: hsl(152 36% 57%);
+  --drie: hsl(187 44% 62%);
+  --vier: hsl(192 45% 77%);
+
+  --duur: 2s;
+  --curve: ease-in-out;
+  --wissel: 250ms;  
+
+}
+
+.baan {
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr 1fr;
+}
+.loper {
+    height: 25svh;
+    width: 15svw;
+}
+.loper:nth-child(1) {
+    background-color: var(--een);
+    animation: loper 5s var(--curve) infinite;
+}
+.loper:nth-child(2) {
+    background-color: var(--twee);
+    animation: loper 5s var(--curve) 0.25s infinite;
+}
+.loper:nth-child(3) {
+    background-color: var(--drie);
+    animation: loper 5s var(--curve) 0.5s infinite;
+}
+.loper:nth-child(4) {
+    background-color: var(--vier);
+    animation: loper 5s var(--curve) 0.75s infinite;
+}
+@keyframes loper {
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(calc(100vw - 100%));
+    }
+    100% {
+        transform: translateX(0);
+
+    }
+    
 }
 
 /* === four lanes that fill the window === */

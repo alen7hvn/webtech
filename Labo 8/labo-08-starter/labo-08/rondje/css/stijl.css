@@ -2,7 +2,45 @@
 
 /* === tokens: colours, one duration and one curve (8.1) === */
 :root {
+    --papier: hsl(47 20% 92%);
+  --geel: hsl(50 88% 61%);
+  --oranje: hsl(27 67% 48%);
+  --rood: hsl(8 72% 35%);
+  --bordeaux: hsl(2 80% 25%);
 
+  --duur: 8s;
+  --curve: ease-in-out;
+
+}
+
+.piste {
+    min-height: 100svh;
+    background-color: var(--papier);
+
+}
+.blok {
+    height: 50vh;
+    width: 50vw;
+    background-color: var(--geel);
+    animation: animatie var(--duur) var(--curve) infinite normal;
+}
+@keyframes animatie {
+    0%, 100% {
+        background-color: var(--geel);
+    }
+    25% {
+        background-color: var(--oranje);
+        transform: translateX(50vw);
+    }
+    50% {
+        background-color: var(--rood);
+        transform: translateY(50vh) translateX(50vw);
+        
+    }
+    75% {
+        background-color: var(--bordeaux);
+        transform: translateX(0) translateY(50vh);
+    }
 }
 
 /* === the stage fills the window === */

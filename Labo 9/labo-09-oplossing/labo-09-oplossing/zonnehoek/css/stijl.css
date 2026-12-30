@@ -1,0 +1,240 @@
+/* stijl.css - referentie-CSS labo 9, Dierenasiel Zonnehoek: vragen en menu; reset.css and fonts.css are linked before this file */
+
+/* === tokens === */
+:root {
+  --color-surface: hsl(45 40% 97%);
+  --color-ink: hsl(150 25% 12%);
+  --color-muted: hsl(150 8% 40%);
+  --color-accent: hsl(150 45% 28%);
+  --color-line: hsl(45 20% 82%);
+
+  --font-body: "Atkinson Hyperlegible", Verdana, sans-serif;
+  --radius: 0.5rem;
+
+  --duur: 200ms;
+  --curve: ease-out;
+
+  --text-s: 0.8rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-xxl: 1.953rem;
+
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+}
+
+/* === base === */
+body {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-m);
+  line-height: 1.5;
+}
+
+/* === the bar: name left, menu button right === */
+.balk {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-m);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.naam {
+  font-size: var(--text-l);
+  font-weight: 700;
+}
+
+/* a real button (F8.9), with the word next to the icon */
+.menu-knop {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-s) var(--space-m);
+  background-color: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: color var(--duur) var(--curve), border-color var(--duur) var(--curve);
+}
+
+.menu-knop svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.menu-knop:focus-visible {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* === the menu: a popover under the bar on narrow screens (8.9) === */
+/* the browser hides it until the button opens it; we only say where it goes and how it looks */
+nav[popover] {
+  inset: 4.5rem var(--space-m) auto;        /* below the bar, not centred in the viewport */
+  margin: 0;
+  width: auto;
+  padding: var(--space-m);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.15);
+}
+
+nav[popover]::backdrop {
+  background-color: rgb(0 0 0 / 0.3);
+}
+
+nav ul {
+  display: grid;
+  gap: var(--space-s);
+  list-style: none;
+  padding-left: 0;
+}
+
+nav a {
+  display: block;
+  padding: var(--space-s);
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: color var(--duur) var(--curve), background-color var(--duur) var(--curve);
+}
+
+nav a:focus-visible {
+  color: var(--color-accent);
+  background-color: white;
+}
+
+/* === the questions: details and summary (8.8), an arrow that turns (8.6) === */
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-m);
+}
+
+h1 {
+  font-size: var(--text-xxl);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: var(--space-m);
+}
+
+.lead {
+  color: var(--color-muted);
+  font-size: var(--text-l);
+  margin-bottom: var(--space-l);
+}
+
+details {
+  border-bottom: 1px solid var(--color-line);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-m) 0;
+  font-weight: 700;
+  list-style: none;                         /* the browser's triangle goes; ours comes below */
+  cursor: pointer;
+  transition: color var(--duur) var(--curve);
+}
+
+summary::-webkit-details-marker {
+  display: none;                            /* Safari still needs this */
+}
+
+summary::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.5em;
+  height: 0.5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);                /* points right */
+  transition: transform var(--duur) var(--curve);
+}
+
+details[open] summary::before {
+  transform: rotate(45deg);                 /* points down */
+}
+
+summary:focus-visible {
+  color: var(--color-accent);
+}
+
+details p {
+  max-width: 65ch;
+  padding: 0 0 var(--space-m) var(--space-l);
+}
+
+/* === hover only where hovering exists (6.9) === */
+@media (hover: hover) {
+  .menu-knop:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  nav a:hover {
+    color: var(--color-accent);
+    background-color: white;
+  }
+
+  summary:hover {
+    color: var(--color-accent);
+  }
+}
+
+/* === from 48rem: no button, the navigation is a plain row (8.9) === */
+@media (width >= 48rem) {
+  .menu-knop {
+    display: none;
+  }
+
+  nav[popover] {
+    display: block;                         /* overrides the browser's "hidden until opened" */
+    position: static;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  nav ul {
+    display: flex;
+    gap: var(--space-m);
+  }
+
+  nav a {
+    padding: var(--space-xs) var(--space-s);
+  }
+}
+
+/* === footer === */
+footer {
+  border-top: 1px solid var(--color-line);
+  padding: var(--space-l) var(--space-m);
+  text-align: center;
+  color: var(--color-muted);
+  font-size: var(--text-s);
+}
+
+/* === reduced motion (8.5) === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -2,10 +2,159 @@
 
 /* === tokens: colours, fonts, sizes, and one duration and one curve (8.1) === */
 :root {
+    --color-surface: hsl(40 30% 96%);
+  --color-bord: hsl(28 35% 58%);
+  --color-papier: hsl(50 90% 90%);
+  --color-ink: hsl(25 30% 15%);
+  --color-muted: hsl(25 15% 35%);
+  --color-accent: hsl(355 70% 42%);
+
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", Verdana, sans-serif;
+
+  --duur: 200ms;          /* one duration for every micro-interaction (8.1) */
+  --curve: ease-out;      /* one easing */
+
+  --text-s: 0.8rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xxl: 1.953rem;
+
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
 
 }
 
 /* === base, header === */
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-size: var(--text-m);
+    line-height: 1.5;
+
+}
+.kop {
+    padding: var(--space-l);
+
+}
+.naam {
+    font-size: var(--text-s);
+    color: var(--color-muted);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+h1 {
+    font-size: var(--text-xxl);
+    line-height: 1.1;
+    font-family: var(--font-heading);
+}
+.bord {
+    background-color: var(--color-bord);
+    padding: var(--space-xl) var(--space-l);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: var(--space-l);
+    list-style: none;
+}
+.briefje {
+    background-color: var(--color-papier);
+    padding: var(--space-l) var(--space-m) var(--space-m) var(--space-m);
+    box-shadow: 0 0.25rem 0.5rem rgb(0 0 0 / 0.2);
+    position: relative;
+    transition: transform var(--duur) var(--curve), box-shadow var(--duur) var(--curve);
+
+}
+h2 {
+    font-size: var(--text-l);
+    line-height: 1.3;
+    margin-bottom: var(--space-s);
+    font-family: var(--font-heading);
+
+}
+.briefje p {
+    margin-bottom: var(--space-m);
+}
+.briefje a {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+.briefje:nth-child(1) {
+    transform: rotate(-3deg);
+}
+.briefje:nth-child(2) {
+    transform: rotate(2deg);
+}
+.briefje:nth-child(3) {
+    transform: rotate(5deg);
+    transform-origin: top left;
+}
+.briefje:nth-child(4) {
+    transform: rotate(-2deg);
+}
+.briefje::before {
+    content: "";
+    background-color: var(--color-accent);
+    width: 1rem;
+    height: 1rem;
+    clip-path: circle();
+    position: absolute;
+    top: -2vh;
+    left: 7vw;
+    border-radius: 50%;
+    
+}
+.briefje:nth-child(3)::before {
+    left: 1vw;
+}
+
+
+.stempel {
+    color: var(--color-papier);
+    background-color: var(--color-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: var(--space-xs) var(--space-s);
+    position: absolute;
+    transform: rotate(12deg);
+    left: 13vw;
+    top: -2vh;
+    text-transform: uppercase;
+
+}
+.briefje:focus-within {
+    transform: rotate(0);
+    transform: scale(1.05);
+    box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 0.3);
+}
+.briefje a:focus-visible {
+    color: var(--color-ink);
+}
+
+@media (hover: hover) {
+    .briefje:hover {
+        transform: rotate(0);
+    transform: scale(1.05);
+    box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 0.3);
+    }
+    .briefje a:hover {
+        color: var(--color-ink);
+    }
+}
+
+footer {
+    padding: var(--space-m) var(--space-l);
+    color: var(--color-muted);
+    font-size: var(--text-s);
+}
+
+
+
 
 /* === the board: a grid of notes === */
 
@@ -25,3 +174,12 @@
 /* === footer === */
 
 /* === reduced motion (8.5) === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
