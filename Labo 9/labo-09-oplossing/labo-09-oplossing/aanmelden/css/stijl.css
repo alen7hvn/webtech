@@ -76,7 +76,7 @@ body {
   font-size: var(--text-s);
   font-weight: 700;
   text-decoration: none;
-  text-transform: uppercase;
+  text-transform: uppercase;  
   letter-spacing: 0.08em;
   transition: color var(--duur) var(--curve);
 }

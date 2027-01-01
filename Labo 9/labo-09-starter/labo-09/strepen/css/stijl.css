@@ -2,7 +2,56 @@
 
 /* === tokens: a picture has no roles, so name each token after its colour === */
 :root {
+    --creme: hsl(42 70% 93%);
+  --inkt: hsl(45 20% 15%);
+  --marine: hsl(225 90% 32%);
+  --geel: hsl(47 100% 50%);
+  --zand: hsl(36 60% 88%);
+  --rood: hsl(2 100% 61%);
+  --blauw: hsl(224 80% 47%);
+  --hemel: hsl(225 82% 57%);
+  --wit: hsl(48 100% 98%);
+  --zwart: hsl(0 0% 0%);
 
+}
+
+.doek {
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1.5fr 2fr 1fr 6fr;
+}
+.rand {
+    background-color: var(--creme);
+    grid-column: 1/2;
+    display: grid;
+    grid-template-rows: 3fr 1fr 2fr;
+    position: relative;
+}
+.snippers {
+    position: absolute;
+    height: 3vh;
+    width: 8vw;
+    background-color: black;
+}
+.banden {
+    grid-column: 1/2;
+    grid-row: 2/3;
+    background-image: linear-gradient( to bottom, var(--marine) 0 6vh, var(--creme) 6vh 10vh, var(--marine) 10vh 15vh );
+}
+.hoek {
+    grid-row: 3/4;
+    background-image: repeating-linear-gradient(to bottom right, var(--geel) 0 15vh, var(--creme) 10vh 25vh);
+}
+
+.breed {
+    background-image: repeating-linear-gradient(130deg, var(--rood) 0 15vh, var(--blauw) 15vh 30vh);
+
+}
+.blokken {
+    background-image: repeating-linear-gradient(to bottom, var(--zwart) 0 7vh, var(--wit) 7vh 14vh);
+}
+.fijn {
+    background-image: repeating-linear-gradient(130deg, var(--blauw) 0 7vh, var(--wit) 7vh 14vh);
 }
 
 /* === the canvas: four columns that fill the window (4.5) === */
